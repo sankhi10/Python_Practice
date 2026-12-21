@@ -11,7 +11,7 @@ class Circle:
     def radius(self, value):
         self._radius = float(value)
 
-    @property
+    @property       # Computed (read-only) property
     def diameter(self):
         return self.radius * 2
 
