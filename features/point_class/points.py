@@ -58,4 +58,3 @@ class Point_Property_ReadOnly:
     @y.setter
     def y(self, value):
         raise WriteCoordinateError("Cannot set y coordinate")
-    
