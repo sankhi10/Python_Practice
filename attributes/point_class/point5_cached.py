@@ -1,0 +1,28 @@
+"""
+input data mutabilty
+- Changed input data: invalidate the cached value
+Sol: 
+
+"""
+
+from time import sleep
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    @property
+    def radius(self):
+        return self._radius
+
+    @radius.setter
+    def radius(self, value):
+        self._diameter = None
+        self._radius = value
+
+    @property
+    def diameter(self):
+        if self._diameter is None:
+            sleep(0.5)  #Simualte the costly computation
+            self._diameter = self._radius * 2
+        return self._diameter
