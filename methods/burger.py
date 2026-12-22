@@ -33,6 +33,5 @@ class Burger:
 
 
     def total_calories(self):
-        for item in self.ingredients:
-            sum_calories += item.value
-        return sum_calories
+        """Return the sum of calories across all ingredients."""
+        return sum(self._calories_for(item) for item in self.ingredients)
